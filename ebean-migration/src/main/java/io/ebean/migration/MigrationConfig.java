@@ -448,7 +448,8 @@ public class MigrationConfig {
   }
 
   /**
-   * Set the jdbcMigrationFactory. If not set, the ServiceLoader is used.
+   * Set the jdbcMigrationFactory. If not set, JDBC migrations are discovered by classpath scanning
+   * under the configured migration path.
    * JdbcMigrationFactory can be either defined with the property <code>jdbcMigrationFactory</code>
    * to a fully qualified class name implementing <code>Iterable&lt;JdbcMigration&gt;</code> or by
    * specifying a comma separated list of JdbcMigrations in the <code>jdbcMigrations</code> property.
