@@ -11,7 +11,7 @@
   <groupId>io.ebean</groupId>
   <artifactId>ebean-migration</artifactId>
   <name>ebean-migration</name>
-  <version>14.4.0-FOC1-SNAPSHOT</version>
+  <version>14.4.0-FOC2-SNAPSHOT</version>
 
   <scm>
     <developerConnection>scm:git:git@github.com:FOCONIS/ebean-migration.git</developerConnection>
@@ -22,6 +22,14 @@
     <nexus.staging.autoReleaseAfterClose>true</nexus.staging.autoReleaseAfterClose>
     <surefire.useModulePath>false</surefire.useModulePath>
   </properties>
+
+  <distributionManagement>
+    <repository>
+      <id>favf-sonatype-nexus-releases</id>
+      <name>Foconis Analytics Vilshofen Release Repository</name>
+      <url>https://artifacts.foconis.de/repository/favf-maven-releases/</url>
+    </repository>
+  </distributionManagement>
 
   <dependencies>
     <dependency>
