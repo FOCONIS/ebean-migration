@@ -1,6 +1,6 @@
 package io.ebean.migration;
 
-import java.lang.reflect.Constructor;
+import io.avaje.classpath.scanner.Resource;import io.avaje.classpath.scanner.core.Scanner;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -10,7 +10,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
-import java.util.ServiceLoader;
 import java.util.Set;
 
 /**
@@ -681,7 +680,16 @@ public class MigrationConfig {
 
     @Override
     public Iterator<JdbcMigration> iterator() {
-      return ServiceLoader.load(JdbcMigration.class, getClassLoader()).iterator();
+      List<JdbcMigration> migrations = new ArrayList<>();
+      List<Resource> resources = new Scanner(classLoader)
+        .scanForResources(getMigrationPath(), name-> name.endsWith(".class") && !name.contains("$"));
+
+      for (Resource resource : resources) {
+        String className = resource.location().replace('/', '.');
+        className = className.substring(0, className.length() - 6);
+        migrations.add(newInstance(className));
+      }
+      return migrations.iterator();
     }
   }
 }
