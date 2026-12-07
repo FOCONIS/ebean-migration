@@ -1,5 +1,6 @@
 package io.ebean.migration;
 
+import dbmig.V1_2_1__test;
 import io.ebean.datasource.DataSourceConfig;
 import io.ebean.datasource.DataSourceFactory;
 import io.ebean.datasource.DataSourcePool;
@@ -221,9 +222,9 @@ public class MigrationRunnerTest {
     try {
       MigrationConfig config = createMigrationConfig();
       config.setMigrationPath("dbmig");
+      config.setJdbcMigrationFactory(List.of(new V1_2_1__test()));
       config.setMinVersion("1.3"); // dbmig must run, if DB is empty!
       new MigrationRunner(config).run(dataSource);
-
 
       config = createMigrationConfig();
       config.setMigrationPath("dbmig3");
@@ -300,7 +301,7 @@ public class MigrationRunnerTest {
       // assert migrations are in the migration table
       try (final Connection connection = dataSource.getConnection()) {
         final List<String> names = migrationNames(connection);
-        assertThat(names).contains("<init>", "hello", "initial", "add_m3", "test", "m2_view");
+        assertThat(names).containsExactly("<init>", "hello", "initial", "add_m3", "serviceLoaded", "m2_view");
       }
 
       // assert the migrations didn't actually run (create the tables etc)
@@ -315,6 +316,10 @@ public class MigrationRunnerTest {
     }
   }
 
+  /**
+   * Die Historie enthält vor dem Rebase die per ServiceLoader gefundene JDBC-Migration.
+   * Der Rebase ersetzt die Historie, ohne die zusammengefasste Migration auszuführen.
+   */
   @Test
   void run_rebaseMigrationHistory() throws SQLException {
 
@@ -335,7 +340,7 @@ public class MigrationRunnerTest {
       // checkState with the rebase
       assertThat(runner.checkState(dataSource)).hasSize(1);
       try (Connection connection = dataSource.getConnection()) {
-        assertThat(migrationVersions(connection)).containsExactly("0", "hello", "1.1", "1.2", "1.2.1", "m2_view");
+        assertThat(migrationVersions(connection)).containsExactly("0", "hello", "1.1", "1.2", "1.4.1", "m2_view");
       }
 
       // perform the rebase, expect only 0 and 1.0 migrations
@@ -352,6 +357,10 @@ public class MigrationRunnerTest {
     }
   }
 
+  /**
+   * Ein expliziter Rebase korrigiert die Historie trotz Fast Mode und behält die
+   * per ServiceLoader gefundene JDBC-Migration in der neu geschriebenen Historie.
+   */
   @Test
   public void run_rebaseMigrationHistory_bypassesFastMode() throws SQLException {
 
@@ -379,13 +388,17 @@ public class MigrationRunnerTest {
       try (Connection connection = dataSource.getConnection()) {
         assertThat(singleQueryResult(connection, "select mcomment from db_migration where mversion = '1.1'"))
           .containsExactly("initial");
-        assertThat(migrationVersions(connection)).containsExactly("0", "hello", "1.1", "1.2", "1.2.1", "m2_view");
+        assertThat(migrationVersions(connection)).containsExactly("0", "hello", "1.1", "1.2", "1.4.1", "m2_view");
       }
     } finally {
       dataSource.shutdown();
     }
   }
 
+  /**
+   * Ein Rebase ohne definierte Migrationen schlägt fehl und lässt die vorhandene
+   * Historie einschließlich der per ServiceLoader gefundenen JDBC-Migration unverändert.
+   */
   @Test
   public void run_rebaseMigrationHistory_withoutMigrationsFails() throws SQLException {
 
@@ -408,7 +421,7 @@ public class MigrationRunnerTest {
         .hasMessage("Cannot rebase migration history without defined migrations");
 
       try (Connection connection = dataSource.getConnection()) {
-        assertThat(migrationNames(connection)).contains("<init>", "hello", "initial", "add_m3", "test", "m2_view");
+        assertThat(migrationNames(connection)).containsExactly("<init>", "hello", "initial", "add_m3", "serviceLoaded", "m2_view");
       }
     } finally {
       dataSource.shutdown();

@@ -11,15 +11,16 @@
   <groupId>io.ebean</groupId>
   <artifactId>ebean-migration</artifactId>
   <name>ebean-migration</name>
-  <version>14.4.0</version>
+  <version>14.4.0-FOC1-SNAPSHOT</version>
 
   <scm>
-    <developerConnection>scm:git:git@github.com:ebean-orm/ebean-migration.git</developerConnection>
+    <developerConnection>scm:git:git@github.com:FOCONIS/ebean-migration.git</developerConnection>
     <tag>HEAD</tag>
   </scm>
 
   <properties>
     <nexus.staging.autoReleaseAfterClose>true</nexus.staging.autoReleaseAfterClose>
+    <surefire.useModulePath>false</surefire.useModulePath>
   </properties>
 
   <dependencies>
@@ -169,5 +170,36 @@ mvn install:install-file -Dfile=/some/path/to/ojdbc7.jar -DgroupId=oracle \
     </dependency>
 
   </dependencies>
+
+  <profiles>
+    <profile>
+      <id>foconis</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <distributionManagement>
+        <repository>
+          <id>foconis-release</id>
+          <name>FOCONIS Release Repository</name>
+          <url>https://mvnrepo.foconis.de/repository/release/</url>
+        </repository>
+        <snapshotRepository>
+          <id>foconis-snapshot</id>
+          <name>FOCONIS Snapshot Repository</name>
+          <url>https://mvnrepo.foconis.de/repository/snapshot/</url>
+        </snapshotRepository>
+      </distributionManagement>
+    </profile>
+    <profile>
+      <id>github</id>
+      <distributionManagement>
+        <repository>
+          <id>github-release</id>
+          <name>FOCONIS Github Release Repository</name>
+          <url>https://maven.pkg.github.com/foconis/ebean-migration</url>
+        </repository>
+      </distributionManagement>
+    </profile>
+  </profiles>
 
 </project>
