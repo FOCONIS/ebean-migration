@@ -11,10 +11,10 @@
   <groupId>io.ebean</groupId>
   <artifactId>ebean-migration</artifactId>
   <name>ebean-migration</name>
-  <version>14.4.0</version>
+  <version>14.4.0-FOC1-SNAPSHOT</version>
 
   <scm>
-    <developerConnection>scm:git:git@github.com:ebean-orm/ebean-migration.git</developerConnection>
+    <developerConnection>scm:git:git@github.com:FOCONIS/ebean-migration.git</developerConnection>
     <tag>HEAD</tag>
   </scm>
 

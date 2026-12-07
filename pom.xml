@@ -17,9 +17,17 @@
   <url>https://ebean.io/</url>
 
   <scm>
-    <developerConnection>scm:git:git@github.com:ebean-orm/ebean-migration.git</developerConnection>
+    <developerConnection>scm:git:git@github.com:FOCONIS/ebean-migration.git</developerConnection>
     <tag>HEAD</tag>
   </scm>
+
+  <distributionManagement>
+    <repository>
+      <id>favf-sonatype-nexus-releases</id>
+      <name>Foconis Analytics Vilshofen Release Repository</name>
+      <url>https://artifacts.foconis.de/repository/favf-maven-releases/</url>
+    </repository>
+  </distributionManagement>
 
   <properties>
     <nexus.staging.autoReleaseAfterClose>false</nexus.staging.autoReleaseAfterClose>
