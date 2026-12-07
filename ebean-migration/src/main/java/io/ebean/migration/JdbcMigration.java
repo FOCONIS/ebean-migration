@@ -12,9 +12,8 @@ import java.sql.Connection;
  * <p>
  * There are several ways, how the JdbcMigrations are found.
  * <ul>
- *   <li><b>ServiceLoader</b> this is the default behaviour<br>
- *   in this case add all your migration class names in META-INF/services/io.ebean.migration.JdbcMigration and/or in your
- *   module info.</li>
+ *   <li><b>Classpath scan</b> this is the default behaviour<br>
+ *   put all your jdbc migration classes in your db migration directory.</li>
  *   <li>Using <b>jdbcMigrations</b> property<br>
  *   you can specify all migrations in the jdbcMigrations property</li>
  *   <li>Using own <b>jdbcMigrationFactory</b<br>
